@@ -44,7 +44,11 @@ app.use('/api/genres', require('./src/routes/genreRoutes'));
 // sont gérées dans src/routes/realisateurRoutes.js
 app.use('/api/realisateurs', require('./src/routes/realisateurRoutes'));
 
-// --- Les routes des autres entités (films, avis...) seront ajoutées ici ---
+// Routes des films : toutes les URL qui commencent par /api/films
+// sont gérées dans src/routes/filmRoutes.js
+app.use('/api/films', require('./src/routes/filmRoutes'));
+
+// --- Les routes des autres entités (utilisateurs, avis...) seront ajoutées ici ---
 
 // Route inconnue : si aucune route au-dessus ne correspond,
 // Express arrive ici. On renvoie une erreur 404 en JSON
