@@ -13,10 +13,10 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 |---|---|---|---|
 | Analyse | 4 – 11 nov. | 4 h | 7 h 10 |
 | Sprint 1 | 11 – 24 nov. | 7 h | 7 h 10 |
-| Sprint 2 | 25 nov. – 8 déc. | 5 h | … |
+| Sprint 2 | 25 nov. – 8 déc. | 5 h | 4 h 45 |
 | Sprint 3 | 9 – 22 déc. | 7 h | … |
 | Sprint 4 | 23 déc. – 13 janv. | 4 h | … |
-| **Total** | | **27 h** | **14 h 20** (en cours) |
+| **Total** | | **27 h** | **19 h 05** (en cours) |
 
 ---
 
@@ -81,6 +81,30 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 **Prochaine étape :** sprint 2, CRUD des films (S6 / S7) avec leurs genres.
 
 **Utilisation de l'IA :** je me suis aidée de l'IA pour déboguer le code qui ne marchait pas et pour comprendre où j'avais fait des fautes.
+
+---
+
+## Semaines 4 et 5 – 25 novembre et 2 décembre 2026
+
+| Tâche | Durée | Story / livrable |
+|---|---|---|
+| Analyse des stories S6 / S7 : film avec son réalisateur et ses genres (table de liaison `film_genre`) | 30 min | S6 / S7 |
+| Model des films : liste avec le nom du réalisateur (JOIN), détail avec réalisateur et genres | 1 h | S6 |
+| Ajout et modification d'un film avec ses genres dans une transaction (tout est enregistré ou rien) | 1 h 15 | S7 |
+| Controller des films : vérification des données (titre, année, durée, réalisateur, au moins un genre) | 1 h | S7 |
+| Routes `/api/films` (GET, POST, PUT, DELETE) | 15 min | S6 / S7 |
+| Tests des routes des films dans Postman (201, 200, 204, 400, 404) | 45 min | S6 / S7 |
+
+**Problèmes rencontrés :**
+- Dans Postman, erreur 404 « Route POST /api/film introuvable ».
+- Dans HeidiSQL, l'année s'affichait `2'010` au lieu de `2010`.
+
+**Solutions :**
+- Il manquait le « s » dans l'URL : la bonne route est `/api/films`.
+- Ce n'est qu'un affichage de HeidiSQL (séparateur de milliers suisse) : la valeur dans la base est bien 2010, comme le montre la réponse de l'API.
+
+**Livré / terminé :** stories S6 et S7 (sprint 2 terminé).
+**Prochaine étape :** sprint 3, création de compte, connexion avec token, utilisateurs et avis (S8 à S12).
 
 ---
 
