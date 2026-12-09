@@ -14,9 +14,9 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 | Analyse | 4 – 11 nov. | 4 h | 7 h 10 |
 | Sprint 1 | 11 – 24 nov. | 7 h | 7 h 10 |
 | Sprint 2 | 25 nov. – 8 déc. | 5 h | 4 h 45 |
-| Sprint 3 | 9 – 22 déc. | 7 h | … |
+| Sprint 3 | 9 – 22 déc. | 7 h | 4 h 20 (en cours) |
 | Sprint 4 | 23 déc. – 13 janv. | 4 h | … |
-| **Total** | | **27 h** | **19 h 05** (en cours) |
+| **Total** | | **27 h** | **23 h 25** (en cours) |
 
 ---
 
@@ -105,6 +105,31 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 
 **Livré / terminé :** stories S6 et S7 (sprint 2 terminé).
 **Prochaine étape :** sprint 3, création de compte, connexion avec token, utilisateurs et avis (S8 à S12).
+
+---
+
+## Semaine 6 – 9 décembre 2026
+
+| Tâche | Durée | Story / livrable |
+|---|---|---|
+| Installation de `bcryptjs` et `jsonwebtoken`, ajout de `JWT_SECRET` dans le `.env` | 15 min | S8 / S9 |
+| Model des utilisateurs : recherche par email, par id, création | 30 min | S8 |
+| Inscription (`/api/auth/register`) : vérification des données, mot de passe haché, email unique (409) | 1 h | S8 |
+| Connexion (`/api/auth/login`) : vérification du mot de passe et création d'un token JWT valable 2 h | 45 min | S9 |
+| Middlewares `verifierToken` (401) et `estAdmin` (403) | 45 min | S9 |
+| Protection des POST / PUT / DELETE des genres, réalisateurs et films (admin seulement) | 20 min | S9 |
+| Tests dans Postman (201, 200, 401, 403, 409) | 45 min | S8 / S9 |
+
+**Problèmes rencontrés :**
+- Avec le token admin, l'ajout d'un genre renvoyait 409 « Ce genre existe déjà ».
+- Après avoir passé mon compte en admin, les routes protégées renvoyaient encore 403.
+
+**Solutions :**
+- Le nom du genre était déjà dans la base : il suffisait d'en choisir un autre (Thriller → 201).
+- L'ancien token contenait encore le rôle « user » : se reconnecter pour recevoir un nouveau token avec le rôle « admin ».
+
+**Livré / terminé :** stories S8 et S9.
+**Prochaine étape :** S10 (gestion des utilisateurs), S11 et S12 (avis sur les films).
 
 ---
 
