@@ -1,0 +1,44 @@
+/**
+ * Fichier      : src/models/utilisateurModel.js
+ * Auteur       : Farah1530
+ * Date         : 09.12.2026
+ * Description  : Requêtes SQL sur la table utilisateur.
+ *                Ce fichier parle uniquement à la base de données.
+ */
+
+// On récupère le pool de connexions MySQL créé dans db.js
+const { pool } = require('../config/db');
+
+// Cherche un utilisateur avec son email (mot de passe haché compris,
+// car on en a besoin pour vérifier la connexion)
+async function findByEmail(email) {
+    // On cherche l'utilisateur qui a cet email
+    const [rows] = await pool.query('SELECT * FROM utilisateur WHERE email = ?', [email]);
+    // On renvoie la première ligne, ou undefined s'il n'existe pas
+    return rows[0];
+}
+
+// Cherche un utilisateur avec son id, SANS le mot de passe
+async function findById(id) {
+    // On choisit les colonnes une par une pour ne jamais renvoyer le mot de passe
+    const [rows] = await pool.query(
+        'SELECT id_utilisateur, pseudo, email, role FROM utilisateur WHERE id_utilisateur = ?',
+        [id]
+    );
+    // On renvoie la première ligne, ou undefined s'il n'existe pas
+    return rows[0];
+}
+
+// Ajoute un utilisateur. Le mot de passe reçu ici est déjà haché.
+async function create(pseudo, email, motDePasseHache) {
+    // On insère l'utilisateur. Le rôle n'est pas donné : MySQL met "user" par défaut.
+    const [result] = await pool.query(
+        'INSERT INTO utilisateur (pseudo, email, mot_de_passe) VALUES (?, ?, ?)',
+        [pseudo, email, motDePasseHache]
+    );
+    // On renvoie l'id créé par MySQL
+    return result.insertId;
+}
+
+// On rend ces fonctions utilisables dans les controllers
+module.exports = { findByEmail, findById, create };

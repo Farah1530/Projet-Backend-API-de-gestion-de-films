@@ -36,6 +36,9 @@ app.get('/', (req, res) => {
     res.json({ message: 'API Films opérationnelle' });
 });
 
+// Routes d'inscription et de connexion : /api/auth/register et /api/auth/login
+app.use('/api/auth', require('./src/routes/authRoutes'));
+
 // Routes des genres : toutes les URL qui commencent par /api/genres
 // sont gérées dans src/routes/genreRoutes.js
 app.use('/api/genres', require('./src/routes/genreRoutes'));
