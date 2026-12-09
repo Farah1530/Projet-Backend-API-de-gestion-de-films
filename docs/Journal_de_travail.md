@@ -14,9 +14,9 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 | Analyse | 4 – 11 nov. | 4 h | 7 h 10 |
 | Sprint 1 | 11 – 24 nov. | 7 h | 7 h 10 |
 | Sprint 2 | 25 nov. – 8 déc. | 5 h | 4 h 45 |
-| Sprint 3 | 9 – 22 déc. | 7 h | 4 h 20 (en cours) |
+| Sprint 3 | 9 – 22 déc. | 7 h | 3 h 20 (en cours) |
 | Sprint 4 | 23 déc. – 13 janv. | 4 h | … |
-| **Total** | | **27 h** | **23 h 25** (en cours) |
+| **Total** | | **27 h** | **22 h 25** (en cours) |
 
 ---
 
@@ -112,13 +112,13 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 
 | Tâche | Durée | Story / livrable |
 |---|---|---|
-| Installation de `bcryptjs` et `jsonwebtoken`, ajout de `JWT_SECRET` dans le `.env` | 15 min | S8 / S9 |
-| Model des utilisateurs : recherche par email, par id, création | 30 min | S8 |
-| Inscription (`/api/auth/register`) : vérification des données, mot de passe haché, email unique (409) | 1 h | S8 |
-| Connexion (`/api/auth/login`) : vérification du mot de passe et création d'un token JWT valable 2 h | 45 min | S9 |
-| Middlewares `verifierToken` (401) et `estAdmin` (403) | 45 min | S9 |
-| Protection des POST / PUT / DELETE des genres, réalisateurs et films (admin seulement) | 20 min | S9 |
-| Tests dans Postman (201, 200, 401, 403, 409) | 45 min | S8 / S9 |
+| Installation de `bcryptjs` et `jsonwebtoken`, ajout de `JWT_SECRET` dans le `.env` | 10 min | S8 / S9 |
+| Model des utilisateurs : recherche par email, par id, création | 25 min | S8 |
+| Inscription (`/api/auth/register`) : vérification des données, mot de passe haché, email unique (409) | 45 min | S8 |
+| Connexion (`/api/auth/login`) : vérification du mot de passe et création d'un token JWT valable 2 h | 35 min | S9 |
+| Middlewares `verifierToken` (401) et `estAdmin` (403) | 35 min | S9 |
+| Protection des POST / PUT / DELETE des genres, réalisateurs et films (admin seulement) | 15 min | S9 |
+| Tests dans Postman (201, 200, 401, 403, 409) | 35 min | S8 / S9 |
 
 **Problèmes rencontrés :**
 - Avec le token admin, l'ajout d'un genre renvoyait 409 « Ce genre existe déjà ».
