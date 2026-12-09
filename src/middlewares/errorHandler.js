@@ -28,6 +28,7 @@ function errorHandler(err, req, res, next) {
     // Message renvoyé à l'utilisateur : par défaut, celui de l'erreur
     let message = err.message;
 
+    // Si c'est une erreur 500
     if (status === 500) {
         // Une erreur 500 est un bug : on l'affiche dans la console pour le corriger
         console.error(err);
@@ -35,7 +36,9 @@ function errorHandler(err, req, res, next) {
         message = 'Erreur interne du serveur';
     }
 
+    // On renvoie le code et le message en JSON
     res.status(status).json({ message: message });
 }
 
+// On rend errorHandler utilisable dans app.js
 module.exports = errorHandler;

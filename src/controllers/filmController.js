@@ -58,10 +58,13 @@ function checkFilm(data) {
         // on renvoie le message d'erreur
         return 'Le film doit avoir au moins un genre (genres : [1, 2...])';
     }
-    // Chaque genre de la liste doit être un id valide
-    if (!data.genres.every(estEntierPositif)) {
-        // on renvoie le message d'erreur
-        return 'Les genres doivent être des id (nombres entiers)';
+    // On regarde chaque genre de la liste un par un
+    for (const idGenre of data.genres) {
+        // Si ce genre n'est pas un id valide
+        if (!estEntierPositif(idGenre)) {
+            // on renvoie le message d'erreur
+            return 'Les genres doivent être des id (nombres entiers)';
+        }
     }
     // Tout est bon
     return null;
@@ -76,8 +79,16 @@ async function checkLiens(data) {
         // on lance une erreur 400
         throw httpError(400, "Le réalisateur indiqué n'existe pas");
     }
-    // On enlève les doublons de la liste des genres (ex : [1, 1, 2] devient [1, 2])
-    const genres = [...new Set(data.genres)];
+    // On fait une nouvelle liste des genres sans doublons (ex : [1, 1, 2] devient [1, 2])
+    const genres = [];
+    // On parcourt les genres reçus un par un
+    for (const idGenre of data.genres) {
+        // Si ce genre n'est pas encore dans la nouvelle liste
+        if (!genres.includes(idGenre)) {
+            // on l'ajoute
+            genres.push(idGenre);
+        }
+    }
     // On compte combien de ces genres existent dans la base
     const total = await Film.compterGenres(genres);
     // S'il en manque, au moins un genre n'existe pas

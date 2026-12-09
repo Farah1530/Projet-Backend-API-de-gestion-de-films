@@ -33,6 +33,7 @@ app.use(express.json());
 // Sert uniquement à vérifier que l'API répond.
 // req = la requête reçue, res = la réponse qu'on renvoie
 app.get('/', (req, res) => {
+    // On renvoie un petit message en JSON pour dire que l'API marche
     res.json({ message: 'API Films opérationnelle' });
 });
 
@@ -58,6 +59,7 @@ app.use('/api/films', require('./src/routes/filmRoutes'));
 // au lieu de la page HTML par défaut d'Express.
 // Elle doit être placée APRÈS toutes les autres routes.
 app.use((req, res) => {
+    // On renvoie 404 avec la méthode (GET, POST...) et l'URL demandée
     res.status(404).json({ message: `Route ${req.method} ${req.originalUrl} introuvable` });
 });
 
@@ -72,13 +74,17 @@ app.use(errorHandler);
  * le programme proprement, au lieu de laisser l'API planter plus tard.
  */
 async function startServer() {
+    // On essaie de se connecter à la base
     try {
         // On attend que la base réponde avant d'aller plus loin
         await db.testConnection();
+        // Ça a marché : on l'affiche dans la console
         console.log('Connexion à la base de données réussie');
     } catch (error) {
         // La connexion a échoué : MySQL éteint, mauvais mot de passe, base inexistante...
+        // On affiche l'erreur dans la console
         console.error('Impossible de se connecter à la base de données :', error.message);
+        // On donne une piste pour corriger le problème
         console.error('Vérifie que MySQL est démarré et que le fichier .env est correct.');
         // Arrête le programme avec le code 1 (= erreur)
         process.exit(1);
@@ -86,6 +92,7 @@ async function startServer() {
 
     // La base est OK : le serveur commence à écouter les requêtes sur le port
     app.listen(PORT, () => {
+        // On affiche l'adresse du serveur dans la console
         console.log(`Serveur démarré sur http://localhost:${PORT}`);
     });
 }

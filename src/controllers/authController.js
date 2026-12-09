@@ -42,8 +42,8 @@ function checkInscription(data) {
         // on renvoie le message d'erreur
         return 'Le pseudo ne doit pas dépasser 50 caractères';
     }
-    // L'email doit ressembler à un email : du texte, un @, du texte, un point, du texte
-    if (!estTexte(data.email) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    // L'email doit contenir un @ et un point (ex : nom@mail.com)
+    if (!estTexte(data.email) || !data.email.includes('@') || !data.email.includes('.')) {
         // on renvoie le message d'erreur
         return "L'email n'est pas valide";
     }

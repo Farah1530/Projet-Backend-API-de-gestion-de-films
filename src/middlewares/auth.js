@@ -31,8 +31,8 @@ function verifierToken(req, res, next) {
         return next(httpError(401, 'Token manquant : connectez-vous'));
     }
 
-    // On enlève "Bearer " pour garder seulement le token
-    const token = entete.slice(7);
+    // On coupe le texte à l'espace : ["Bearer", "abc123..."], et on garde la 2e partie (le token)
+    const token = entete.split(' ')[1];
 
     // On essaie de vérifier le token
     try {

@@ -33,6 +33,7 @@ const pool = mysql.createPool({
  * et elle sera attrapée dans app.js.
  */
 async function testConnection() {
+    // On emprunte une connexion au pool (erreur si la base ne répond pas)
     const connection = await pool.getConnection();
     connection.release(); // on rend la connexion au pool
 }

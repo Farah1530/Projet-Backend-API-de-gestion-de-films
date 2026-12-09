@@ -50,7 +50,8 @@ function checkRealisateur(data) {
 
     // La date de naissance est facultative, mais si elle est donnée,
     // elle doit avoir le format AAAA-MM-JJ (par exemple 1970-07-30)
-    if (data.date_naissance && !/^\d{4}-\d{2}-\d{2}$/.test(data.date_naissance)) {
+    // (10 caractères, avec un tiret en 5e et en 8e position)
+    if (data.date_naissance && (data.date_naissance.length !== 10 || data.date_naissance[4] !== '-' || data.date_naissance[7] !== '-')) {
         // on renvoie le message d'erreur
         return 'La date de naissance doit avoir le format AAAA-MM-JJ';
     }
