@@ -52,7 +52,8 @@ app.use('/api/realisateurs', require('./src/routes/realisateurRoutes'));
 // sont gérées dans src/routes/filmRoutes.js
 app.use('/api/films', require('./src/routes/filmRoutes'));
 
-// --- Les routes des autres entités (utilisateurs, avis...) seront ajoutées ici ---
+// Routes des utilisateurs : la liste des comptes est réservée aux admins.
+app.use('/api/utilisateurs', require('./src/routes/utilisateurRoutes'));
 
 // Route inconnue : si aucune route au-dessus ne correspond,
 // Express arrive ici. On renvoie une erreur 404 en JSON

@@ -9,6 +9,17 @@
 // On récupère le pool de connexions MySQL créé dans db.js
 const { pool } = require('../config/db');
 
+// Récupère la liste des utilisateurs pour l'administrateur.
+async function findAll() {
+    // On liste tous les comptes, donc on n'a pas besoin d'un id en paramètre.
+    // On choisit les quatre colonnes à afficher pour exclure le mot de passe.
+    const [rows] = await pool.query(
+        'SELECT id_utilisateur, pseudo, email, role FROM utilisateur ORDER BY pseudo'
+    );
+    // On renvoie les utilisateurs triés par pseudo, ou une liste vide s'il n'y en a pas.
+    return rows;
+}
+
 // Cherche un utilisateur avec son email (mot de passe haché compris,
 // car on en a besoin pour vérifier la connexion)
 async function findByEmail(email) {
@@ -41,4 +52,4 @@ async function create(pseudo, email, motDePasseHache) {
 }
 
 // On rend ces fonctions utilisables dans les controllers
-module.exports = { findByEmail, findById, create };
+module.exports = { findAll, findByEmail, findById, create };
