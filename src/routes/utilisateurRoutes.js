@@ -17,5 +17,9 @@ const router = express.Router();
 // Si les deux vérifications passent, le controller renvoie la liste.
 router.get('/', verifierToken, estAdmin, utilisateurController.getAll);
 
+// PUT /api/utilisateurs/:id : le controller vérifie si la personne connectée
+// est admin ou si elle modifie son propre profil.
+router.put('/:id', verifierToken, utilisateurController.update);
+
 // On exporte le router pour le brancher dans app.js.
 module.exports = router;

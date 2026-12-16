@@ -51,5 +51,17 @@ async function create(pseudo, email, motDePasseHache) {
     return result.insertId;
 }
 
+// Modifie le pseudo et l'email du compte qui correspond à l'id demandé.
+async function update(id, pseudo, email) {
+    // Les trois valeurs remplacent les ? dans l'ordre : pseudo, email puis id.
+    // Le rôle et le mot de passe ne font pas partie des colonnes modifiées.
+    const [result] = await pool.query(
+        'UPDATE utilisateur SET pseudo = ?, email = ? WHERE id_utilisateur = ?',
+        [pseudo, email, id]
+    );
+    // Si aucune ligne ne correspond à cet id, le controller renverra une erreur 404.
+    return result.affectedRows;
+}
+
 // On rend ces fonctions utilisables dans les controllers
-module.exports = { findAll, findByEmail, findById, create };
+module.exports = { findAll, findByEmail, findById, create, update };

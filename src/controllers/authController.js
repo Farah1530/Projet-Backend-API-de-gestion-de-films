@@ -13,6 +13,8 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 // On importe le model des utilisateurs (les fonctions qui font le SQL)
 const Utilisateur = require('../models/utilisateurModel');
+// L'inscription et la modification du profil suivent les mêmes règles.
+const { estTexte, checkProfil } = require('../validations/profil');
 
 // Crée une erreur avec un code HTTP (400, 401, 409...)
 function httpError(status, message) {
@@ -24,28 +26,13 @@ function httpError(status, message) {
     return err;
 }
 
-// Vérifie que la valeur est un texte non vide
-function estTexte(valeur) {
-    // C'est du texte et il ne contient pas que des espaces
-    return typeof valeur === 'string' && valeur.trim() !== '';
-}
-
 // Vérifie les données de l'inscription. Renvoie un message d'erreur ou null.
 function checkInscription(data) {
-    // Le pseudo est obligatoire
-    if (!estTexte(data.pseudo)) {
-        // on renvoie le message d'erreur
-        return 'Le pseudo est obligatoire';
-    }
-    // Le pseudo fait 50 caractères maximum
-    if (data.pseudo.length > 50) {
-        // on renvoie le message d'erreur
-        return 'Le pseudo ne doit pas dépasser 50 caractères';
-    }
-    // L'email doit contenir un @ et un point (ex : nom@mail.com)
-    if (!estTexte(data.email) || !data.email.includes('@') || !data.email.includes('.')) {
-        // on renvoie le message d'erreur
-        return "L'email n'est pas valide";
+    // On vérifie d'abord le pseudo et l'email reçus dans data.
+    const erreurProfil = checkProfil(data);
+    // Si un champ est incorrect, on renvoie le message qui explique le problème.
+    if (erreurProfil) {
+        return erreurProfil;
     }
     // Le mot de passe doit faire au moins 8 caractères
     if (!estTexte(data.mot_de_passe) || data.mot_de_passe.length < 8) {
