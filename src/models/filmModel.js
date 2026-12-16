@@ -53,6 +53,14 @@ async function findById(id) {
     return film;
 }
 
+// Vérifie si un film existe sans charger son réalisateur et ses genres.
+async function existe(idFilm) {
+    // On cherche seulement l'identifiant du film demandé dans l'URL.
+    const [rows] = await pool.query('SELECT id_film FROM film WHERE id_film = ?', [idFilm]);
+    // Si MySQL a trouvé une ligne, le film existe, même s'il n'a aucun avis.
+    return rows.length > 0;
+}
+
 // Vérifie si un réalisateur existe (renvoie true ou false)
 async function realisateurExiste(idRealisateur) {
     // On cherche le réalisateur avec cet id
@@ -165,4 +173,4 @@ async function remove(id) {
 }
 
 // On rend ces fonctions utilisables dans le controller
-module.exports = { findAll, findById, realisateurExiste, compterGenres, create, update, remove };
+module.exports = { findAll, findById, existe, realisateurExiste, compterGenres, create, update, remove };

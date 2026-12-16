@@ -10,6 +10,8 @@
 const express = require('express');
 // On importe le controller des films (les fonctions à appeler)
 const filmController = require('../controllers/filmController');
+// Le controller des avis s'occupe des avis du film sélectionné.
+const avisController = require('../controllers/avisController');
 // On importe les middlewares de sécurité (token obligatoire + rôle admin)
 const { verifierToken, estAdmin } = require('../middlewares/auth');
 
@@ -25,6 +27,8 @@ const router = express.Router();
 router.get('/', filmController.getAll);
 // GET /api/films/3 : le film numéro 3 avec son réalisateur et ses genres
 router.get('/:id', filmController.getOne);
+// GET /api/films/3/avis : avis du film numéro 3, accessibles sans connexion
+router.get('/:id/avis', avisController.getByFilm);
 // POST /api/films : ajouter un film
 router.post('/', verifierToken, estAdmin, filmController.create);
 // PUT /api/films/3 : modifier le film numéro 3
