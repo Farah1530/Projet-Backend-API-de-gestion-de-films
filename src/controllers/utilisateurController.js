@@ -28,14 +28,21 @@ async function getAll(req, res) {
     res.json(utilisateurs);
 }
 
-// PUT /api/utilisateurs/:id : modifie un profil et renvoie ses informations.
-async function update(req, res) {
-    // L'id de l'URL est du texte. On le convertit pour le comparer à l'id du token.
-    const id = Number(req.params.id);
-    // Un identifiant doit être un nombre entier positif.
-    if (!Number.isSafeInteger(id) || id < 1) {
+// Vérifie l'id reçu dans l'URL avant de modifier ou de supprimer un compte.
+function lireId(valeur) {
+    // On accepte seulement les chiffres pour éviter de viser un autre compte par erreur.
+    const id = Number(valeur);
+    if (!/^[0-9]+$/.test(valeur) || !Number.isSafeInteger(id) || id < 1) {
         throw httpError(400, "L'identifiant de l'utilisateur est invalide");
     }
+    // On renvoie un nombre entier positif, comme l'id du compte connecté.
+    return id;
+}
+
+// PUT /api/utilisateurs/:id : modifie un profil et renvoie ses informations.
+async function update(req, res) {
+    // On récupère l'id du profil à modifier dans la requête.
+    const id = lireId(req.params.id);
 
     // Seul un admin peut modifier un compte différent du sien.
     if (req.utilisateur.role !== 'admin' && req.utilisateur.id !== id) {
@@ -74,5 +81,19 @@ async function update(req, res) {
     res.json(utilisateur);
 }
 
+// DELETE /api/utilisateurs/:id : supprime le compte demandé par l'admin.
+async function remove(req, res) {
+    // La route a déjà vérifié les droits. On lit l'id du compte à supprimer.
+    const id = lireId(req.params.id);
+    // Le model renvoie le nombre de comptes supprimés par MySQL.
+    const lignes = await Utilisateur.remove(id);
+    // Si rien n'a été supprimé, le compte n'existait pas.
+    if (lignes === 0) {
+        throw httpError(404, 'Utilisateur introuvable');
+    }
+    // Le code 204 confirme la suppression sans envoyer de contenu.
+    res.status(204).end();
+}
+
 // On rend les fonctions utilisables dans le fichier des routes.
-module.exports = { getAll, update };
+module.exports = { getAll, update, remove };

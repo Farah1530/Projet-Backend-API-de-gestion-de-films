@@ -63,5 +63,13 @@ async function update(id, pseudo, email) {
     return result.affectedRows;
 }
 
+// Supprime un compte et laisse MySQL supprimer ses avis avec ON DELETE CASCADE.
+async function remove(id) {
+    // Le ? correspond à l'id du seul compte à supprimer.
+    const [result] = await pool.query('DELETE FROM utilisateur WHERE id_utilisateur = ?', [id]);
+    // On renvoie 1 si le compte a été supprimé et 0 si l'id n'existait pas.
+    return result.affectedRows;
+}
+
 // On rend ces fonctions utilisables dans les controllers
-module.exports = { findAll, findByEmail, findById, create, update };
+module.exports = { findAll, findByEmail, findById, create, update, remove };

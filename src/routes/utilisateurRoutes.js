@@ -21,5 +21,8 @@ router.get('/', verifierToken, estAdmin, utilisateurController.getAll);
 // est admin ou si elle modifie son propre profil.
 router.put('/:id', verifierToken, utilisateurController.update);
 
+// DELETE /api/utilisateurs/:id : seul un administrateur connecté peut supprimer un compte.
+router.delete('/:id', verifierToken, estAdmin, utilisateurController.remove);
+
 // On exporte le router pour le brancher dans app.js.
 module.exports = router;

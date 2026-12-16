@@ -9,6 +9,8 @@
 
 // jsonwebtoken : librairie pour vérifier les tokens
 const jwt = require('jsonwebtoken');
+// On vérifie aussi que le compte existe encore depuis sa connexion.
+const Utilisateur = require('../models/utilisateurModel');
 
 // Crée une erreur avec un code HTTP
 function httpError(status, message) {
@@ -21,7 +23,7 @@ function httpError(status, message) {
 }
 
 // Vérifie que la requête contient un token valide
-function verifierToken(req, res, next) {
+async function verifierToken(req, res, next) {
     // Le token est envoyé dans l'en-tête Authorization sous la forme : "Bearer abc123..."
     const entete = req.headers.authorization;
 
@@ -34,17 +36,26 @@ function verifierToken(req, res, next) {
     // On coupe le texte à l'espace : ["Bearer", "abc123..."], et on garde la 2e partie (le token)
     const token = entete.split(' ')[1];
 
-    // On essaie de vérifier le token
+    // On récupère l'id du compte seulement si le token est valide.
+    let infos;
     try {
-        // jwt.verify vérifie la signature avec la clé secrète et la date d'expiration.
-        // S'il est bon, on garde les infos (id et rôle) dans req.utilisateur
-        req.utilisateur = jwt.verify(token, process.env.JWT_SECRET);
-        // Tout est bon : on passe à la suite (la fonction de la route)
-        next();
+        // On vérifie la signature et la date d'expiration du token.
+        infos = jwt.verify(token, process.env.JWT_SECRET);
     } catch (err) {
         // Token faux, modifié ou expiré : erreur 401
-        next(httpError(401, 'Token invalide ou expiré'));
+        return next(httpError(401, 'Token invalide ou expiré'));
     }
+
+    // Un compte supprimé ne doit plus avoir accès aux routes protégées,
+    // même si son token n'a pas encore atteint sa date d'expiration.
+    const compte = await Utilisateur.findById(infos.id);
+    if (!compte) {
+        return next(httpError(401, 'Ce compte n’existe plus'));
+    }
+
+    // On garde l'id et le rôle actuel du compte pour la suite de la requête.
+    req.utilisateur = { id: compte.id_utilisateur, role: compte.role };
+    next();
 }
 
 // Vérifie que l'utilisateur connecté est admin.
