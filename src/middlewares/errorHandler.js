@@ -28,6 +28,12 @@ function errorHandler(err, req, res, next) {
     // Message renvoyé à l'utilisateur : par défaut, celui de l'erreur
     let message = err.message;
 
+    // Si le JSON envoyé est mal écrit (virgule ou guillemet oublié dans Postman)
+    if (err.type === 'entity.parse.failed') {
+        // on donne un message clair en français à la place du message technique
+        message = 'Le JSON envoyé est mal formé';
+    }
+
     // Si c'est une erreur 500
     if (status === 500) {
         // Une erreur 500 est un bug : on l'affiche dans la console pour le corriger

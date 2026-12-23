@@ -30,9 +30,10 @@ async function getAll(req, res) {
 
 // Vérifie l'id reçu dans l'URL avant de modifier ou de supprimer un compte.
 function lireId(valeur) {
-    // On accepte seulement les chiffres pour éviter de viser un autre compte par erreur.
+    // On transforme le texte de l'URL en nombre
     const id = Number(valeur);
-    if (!/^[0-9]+$/.test(valeur) || !Number.isSafeInteger(id) || id < 1) {
+    // L'id doit être un nombre entier plus grand que 0
+    if (!Number.isInteger(id) || id < 1) {
         throw httpError(400, "L'identifiant de l'utilisateur est invalide");
     }
     // On renvoie un nombre entier positif, comme l'id du compte connecté.
