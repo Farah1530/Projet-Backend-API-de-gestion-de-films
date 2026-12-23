@@ -4,7 +4,7 @@ Projet Backend – CPNV, classe SI-CA2a – 2026-2027
 
 Cette API REST permet de consulter un catalogue de films, leurs réalisateurs, leurs genres et les avis des utilisateurs. Elle est développée avec Node.js, Express et MySQL. Les requêtes se font avec Postman.
 
-**Avancement au 16 décembre 2026** — Les fonctionnalités de S1 à S11 sont en place. Les visiteurs peuvent lire les avis. L'ajout, la modification et la suppression des avis sont prévus pour S12.
+**Version 1.0** — Les 15 stories sont terminées : CRUD des films, genres, réalisateurs, utilisateurs et avis, sécurité par token JWT, documentation Swagger et collection Postman.
 
 ## Démarrer l'API en local
 
@@ -37,6 +37,16 @@ Pour **lire les avis d'un film**, envoyer `GET /api/films/:id/avis` sans token. 
 - `200` avec `[]` signifie que le film existe mais n'a pas encore d'avis.
 - `404` avec `{"message":"Film introuvable"}` signifie que le film n'existe pas.
 
+Pour **donner, modifier ou supprimer son avis**, il faut être connecté (Bearer Token) :
+
+| Méthode | Chemin | Action | Accès |
+|---|---|---|---|
+| POST | `/api/films/:id/avis` | Donner son avis : `note` de 1 à 5 et `commentaire` (facultatif) | Connecté |
+| PUT | `/api/avis/:id` | Modifier son avis | Auteur de l'avis ou admin |
+| DELETE | `/api/avis/:id` | Supprimer son avis | Auteur de l'avis ou admin |
+
+Un utilisateur ne peut donner qu'un seul avis par film (`409` sinon).
+
 ### Comptes et connexion
 
 | Méthode | Chemin | Action | Accès |
@@ -55,6 +65,20 @@ Dans Postman, sélectionner **Body → raw → JSON** pour envoyer les données.
 
 Pour modifier un profil, envoyer les deux champs `pseudo` et `email`. Le rôle et le mot de passe restent inchangés.
 
+## Documentation Swagger
+
+Quand l'API est démarrée, la documentation de toutes les routes est disponible sur **http://localhost:3000/api-docs**. Elle est générée automatiquement à partir des commentaires `@openapi` écrits au-dessus des routes (dossier `src/routes`). Le bouton **Authorize** permet de coller un token pour essayer les routes protégées.
+
+## Tests avec Postman
+
+La collection [postman/API_Films.postman_collection.json](postman/API_Films.postman_collection.json) contient 41 requêtes avec leurs tests (codes 200, 201, 204, 400, 401, 403, 404, 409).
+
+1. Dans Postman : **Import** → choisir le fichier de la collection.
+2. Dans l'onglet **Variables** de la collection, remplir `emailAdmin` et `motDePasseAdmin` avec un compte admin.
+3. Démarrer l'API puis cliquer sur **Run collection**. Les requêtes s'exécutent dans l'ordre : les données de test sont créées puis supprimées à la fin.
+
+Pour passer un compte en admin, exécuter dans MySQL : `UPDATE utilisateur SET role = 'admin' WHERE email = '...';` puis se reconnecter pour recevoir un nouveau token.
+
 ## Livrables
 
 | Livrable | Semaine | État |
@@ -62,8 +86,6 @@ Pour modifier un profil, envoyer les deux champs `pseudo` et `email`. Le rôle e
 | [Cahier des charges](docs/Cahier_des_charges.pdf) | 1 | Rendu |
 | [MCD](MCD_API_Films.pdf) et lien GitHub | 2 | Rendu |
 | [MLD](docs/MLD_API_Films.pdf) et [schéma MySQL Workbench](docs/MLD_Workbench.pdf) | 3 | Rendu |
-| Version 1.0 testable avec Postman et publiée sur GitHub | 8 | En préparation |
-
-Après S12, il restera à vérifier la gestion des erreurs (S13), à documenter les routes avec Swagger (S14), puis à exporter la collection Postman et à publier la version `v1.0` (S15).
+| Version 1.0 testable avec Postman et publiée sur GitHub (release `v1.0`) | 8 | Rendu |
 
 Le [journal de travail](docs/Journal_de_travail.md) décrit les séances, les problèmes rencontrés et leurs solutions.
