@@ -9,14 +9,16 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 
 ## Récapitulatif du temps
 
-| Sprint | Période | Temps prévu | Temps réel |
+| Sprint | Période | Temps prévu | Temps comptabilisé |
 |---|---|---|---|
 | Analyse | 4 – 11 nov. | 4 h | 7 h 10 |
 | Sprint 1 | 11 – 24 nov. | 7 h | 7 h 10 |
 | Sprint 2 | 25 nov. – 8 déc. | 5 h | 4 h 45 |
-| Sprint 3 | 9 – 22 déc. | 7 h | 3 h 20 (en cours) |
-| Sprint 4 | 23 déc. – 13 janv. | 4 h | … |
-| **Total** | | **27 h** | **22 h 25** (en cours) |
+| Sprint 3 | 9 – 22 déc. | 7 h | 6 h 40 |
+| Sprint 4 | 23 déc. – 13 janv. | 4 h | 3 h 20 |
+| **Total** | | **27 h** | **29 h 05** |
+
+Pour le 16 décembre, j'ai compté la séance entière de 13 h 20 à 16 h 40. Je n'ai pas chronométré chaque tâche séparément.
 
 ---
 
@@ -130,6 +132,73 @@ Période : du 4 novembre 2026 au 13 janvier 2027 (≈ 27 h prévues)
 
 **Livré / terminé :** stories S8 et S9.
 **Prochaine étape :** S10 (gestion des utilisateurs), S11 et S12 (avis sur les films).
+
+---
+
+## Semaine 7 – 16 décembre 2026
+
+**Horaire de la séance :** 13 h 20 – 16 h 40 (3 h 20).
+
+La semaine passée, je pouvais déjà créer un compte et me connecter. Aujourd'hui, j'ai repris le sprint 3 avec la gestion des utilisateurs, puis la consultation des avis.
+
+| Tâche | Story / livrable |
+|---|---|
+| Liste des utilisateurs sans les mots de passe, réservée aux admins | S10 |
+| Modification du pseudo et de l'email de son propre compte. Un admin peut aussi modifier les autres profils | S10 |
+| Suppression d'un compte et de ses avis par un admin | S10 |
+| Affichage des avis d'un film avec le pseudo, la note, le commentaire et la date, du plus récent au plus ancien | S11 |
+| Mise à jour du README avec les étapes pour démarrer l'API et les routes à utiliser dans Postman | README |
+
+**Problèmes rencontrés :**
+- Un token reste valable 2 h. Si un admin supprime un compte entre-temps, comment empêcher la personne de continuer à utiliser son token ?
+- Si la recherche des avis renvoie une liste vide, on ne sait pas si le film existe ou si personne ne l'a encore noté.
+
+**Solutions :**
+- Après la vérification du token, `verifierToken` recherche le compte dans MySQL. Si le compte n'existe plus, l'API renvoie 401. Sinon, elle utilise le rôle actuel du compte.
+- Pour `GET /api/films/:id/avis`, l'API vérifie d'abord si le film existe. Par exemple, pour le film 6, la réponse était 200 avec `[]` car il n'avait pas encore d'avis. Pour un film inexistant, l'API renvoie 404 « Film introuvable ».
+
+**Vérifications avec des comptes fictifs :**
+- Avec le token d'un utilisateur, `PUT /api/utilisateurs/:id` a renvoyé 200 pour son propre profil et 403 pour celui d'un autre compte.
+- Après la suppression d'un compte par l'admin (204), seul l'avis de l'autre compte est resté dans la base de test. L'ancien token du compte supprimé a bien renvoyé 401.
+- Pour consulter les avis sans me connecter, je peux reprendre un `id_film` de la liste `GET /api/films` et le mettre à la place de `:id` dans `GET /api/films/:id/avis`.
+
+**Utilisation de l'IA :** j'ai demandé à l'IA de coder les routes de S10 et S11, de les vérifier avec des données fictives et de m'expliquer comment refaire les essais dans Postman. Elle m'a aussi aidée à mettre à jour le README et ce journal.
+
+**Livré / terminé :** S10, S11 et le README sur GitHub.
+
+**Prochaine étape :** S12. Il reste à ajouter, modifier et supprimer un avis. Chaque utilisateur pourra donner une seule note de 1 à 5 par film.
+
+---
+
+## Semaine 8 – 23 décembre 2026
+
+**Horaire de la séance :** 13 h 20 – 16 h 40 (3 h 20). Comme pour la semaine 7, j'ai compté la séance entière.
+
+Dernière séance de développement : j'ai terminé S12 puis tout le sprint 4 pour livrer la version 1.0.
+
+| Tâche | Story / livrable |
+|---|---|
+| Ajouter un avis sur un film (`POST /api/films/:id/avis`), note de 1 à 5, un seul avis par film | S12 |
+| Modifier et supprimer son avis (`PUT` / `DELETE /api/avis/:id`), seulement l'auteur ou un admin | S12 |
+| Vérification des cas d'erreur : id invalide, JSON mal formé, route inconnue, doublons | S13 |
+| Documentation Swagger générée depuis les commentaires `@openapi` des routes, page `/api-docs` | S14 |
+| Collection Postman de 41 requêtes avec leurs tests, rangées dans l'ordre (création → tests → suppression) | S15 |
+| Vérification des en-têtes de tous les fichiers, mise à jour du README | S15 |
+| Release `v1.0` sur GitHub | S15 |
+
+**Problèmes rencontrés :**
+- Un JSON mal écrit dans Postman (virgule oubliée) renvoyait un message technique en anglais (« Unexpected end of JSON input »).
+- En lançant toute la collection Postman, deux tests échouaient : la suppression d'un genre et d'un réalisateur renvoyait 200 alors que le test attendait 204.
+
+**Solutions :**
+- Dans `errorHandler`, si l'erreur vient du JSON (`entity.parse.failed`), l'API renvoie 400 avec « Le JSON envoyé est mal formé ».
+- Les routes des genres et des réalisateurs renvoient 200 avec un message de confirmation depuis le sprint 1. J'ai corrigé les tests et la documentation pour qu'ils attendent 200. Après correction : 41 requêtes, 80 tests, 0 échec.
+
+**Utilisation de l'IA :** j'ai demandé à l'IA de coder S12 à S15, de lancer les tests et de m'aider à préparer la présentation. La collection Postman a été lancée en entier pour vérifier toutes les routes.
+
+**Livré / terminé :** S12 à S15, version 1.0 (release GitHub). Tous les sprints sont terminés.
+
+**Prochaine étape :** présentation du projet.
 
 ---
 
