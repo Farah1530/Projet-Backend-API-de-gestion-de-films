@@ -84,7 +84,7 @@ Pour passer un compte en admin, exécuter dans MySQL : `UPDATE utilisateur SET r
 | Livrable | Semaine | État |
 |---|---|---|
 | [Cahier des charges](docs/Cahier_des_charges.pdf) | 1 | Rendu |
-| [MCD](MCD_API_Films.pdf) et lien GitHub | 2 | Rendu |
+| [MCD](docs/MCD_API_Films.pdf) et lien GitHub | 2 | Rendu |
 | [MLD](docs/MLD_API_Films.pdf) et [schéma MySQL Workbench](docs/MLD_Workbench.pdf) | 3 | Rendu |
 | Version 1.0 testable avec Postman et publiée sur GitHub (release `v1.0`) | 8 | Rendu |
 
