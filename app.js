@@ -29,6 +29,12 @@ const PORT = process.env.PORT || 3000;
 // Sans cette ligne, req.body serait vide.
 app.use(express.json());
 
+// Documentation de l'API : page Swagger sur http://localhost:3000/api-docs
+// swagger-ui-express affiche la documentation générée dans src/config/swagger.js
+const swaggerUi = require('swagger-ui-express');
+// On branche la page de documentation sur l'adresse /api-docs
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(require('./src/config/swagger')));
+
 // Route de test : GET http://localhost:3000/
 // Sert uniquement à vérifier que l'API répond.
 // req = la requête reçue, res = la réponse qu'on renvoie
@@ -54,6 +60,9 @@ app.use('/api/films', require('./src/routes/filmRoutes'));
 
 // Routes des utilisateurs : la liste des comptes est réservée aux admins.
 app.use('/api/utilisateurs', require('./src/routes/utilisateurRoutes'));
+
+// Routes des avis : modifier et supprimer son avis (/api/avis/:id)
+app.use('/api/avis', require('./src/routes/avisRoutes'));
 
 // Route inconnue : si aucune route au-dessus ne correspond,
 // Express arrive ici. On renvoie une erreur 404 en JSON
