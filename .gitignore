@@ -8,3 +8,7 @@ node_modules/
 Projet Backend.pdf
 *.docx
 Cahier de charge Farah.pdf
+
+# Dossier de rendu (copie des livrables)
+rendu/
+presentation/Notes_presentation.md
